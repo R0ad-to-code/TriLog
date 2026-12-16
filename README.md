@@ -1,0 +1,33 @@
+# TriLog
+
+A triathlon training log: record swim, bike and run sessions, and track weekly volume, 12-week progression and personal records.
+
+> 🚧 Work in progress. This is a portfolio project to practise full-stack and DevOps skills: Spring Boot, Angular, Docker, Kubernetes, Prometheus/Grafana and GitHub Actions.
+
+## Repository layout
+
+| Path | Content | Status |
+|---|---|---|
+| `api/` | Spring Boot 3 REST API (Java 21, Maven) | planned |
+| `web/` | Angular front end | planned |
+| `deploy/` | Docker Compose, Kubernetes manifests, monitoring config | planned |
+| `docs/decisions/` | Architecture Decision Records (ADRs) | ✅ |
+
+## Prerequisites (local development)
+
+| Tool | Version | Why |
+|---|---|---|
+| JDK | 21 (Temurin), via [SDKMAN](https://sdkman.io) | Runs the API |
+| Node.js | 26 LTS, via [nvm](https://github.com/nvm-sh/nvm) (`.nvmrc`) | Builds the front end |
+| Docker | Any recent engine (OrbStack or Docker Desktop) | PostgreSQL, Testcontainers, full stack |
+| [Lefthook](https://lefthook.dev) | 2.x | Git hooks (`npm install -g lefthook`) |
+
+After cloning, run this once:
+
+```sh
+lefthook install   # activates the git hooks defined in lefthook.yml
+```
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the commit conventions and the branch and pull request workflow.
