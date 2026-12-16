@@ -1,0 +1,25 @@
+# OS
+.DS_Store
+
+# IDEs
+.idea/
+*.iml
+.vscode/*
+!.vscode/extensions.json
+
+# Environment files: never commit secrets
+.env
+.env.*
+!.env.example
+
+# Java / Maven (api/)
+target/
+
+# Node / Angular (web/)
+node_modules/
+dist/
+.angular/
+coverage/
+
+# Logs
+*.log
