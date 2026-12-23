@@ -8,7 +8,7 @@ A triathlon training log: record swim, bike and run sessions, and track weekly v
 
 | Path | Content | Status |
 |---|---|---|
-| `api/` | Spring Boot 3 REST API (Java 21, Maven) | planned |
+| `api/` | Spring Boot 4 REST API (Java 21, Maven) | 🚧 in progress |
 | `web/` | Angular front end | planned |
 | `deploy/` | Docker Compose, Kubernetes manifests, monitoring config | planned |
 | `docs/decisions/` | Architecture Decision Records (ADRs) | ✅ |
