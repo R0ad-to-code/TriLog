@@ -1,0 +1,12 @@
+# Git hooks manager. See https://lefthook.dev and docs/decisions/0002-git-hooks-lefthook.md
+# Run `lefthook install` once after cloning to activate these hooks.
+#
+# Hooks are a fast local feedback loop. CI re-runs the same checks and is the real gate.
+
+commit-msg:
+  commands:
+    conventional-commit:
+      # {1} is the first argument git passes to the hook: the path to the commit message file.
+      run: sh scripts/check-commit-msg.sh {1}
+
+# pre-commit hooks (Spotless for api/, ESLint for web/) are added in milestones 1 and 5.
