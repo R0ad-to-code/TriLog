@@ -1,3 +1,29 @@
 spring:
   application:
     name: trilog-api
+
+  config:
+    # Local development: read DB_* from the repository's .env (git-ignored), so docker compose and the
+    # API share one source of truth. The first path works when started from api/ (./mvnw spring-boot:run),
+    # the second from the repo root. "optional:" means no error when the file is absent (CI, Docker, Kubernetes),
+    # where the same variables come from the real environment instead.
+    import:
+      - optional:file:../.env[.properties]
+      - optional:file:.env[.properties]
+
+  # No credentials in this file: they always come from the environment or .env.
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/${DB_NAME:trilog}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      # Flyway owns the schema. Hibernate only checks that the entities match it, and fails at startup otherwise.
+      ddl-auto: validate
+    # Keep the database session out of the web layer: no lazy loading during JSON serialization.
+    open-in-view: false
+
+  flyway:
+    # Migrations live in src/main/resources/db/migration (the default), named V<n>__<description>.sql
+    enabled: true
