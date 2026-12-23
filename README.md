@@ -17,7 +17,7 @@ A triathlon training log: record swim, bike and run sessions, and track weekly v
 
 | Tool | Version | Why |
 |---|---|---|
-| JDK | 21 (Temurin), via [SDKMAN](https://sdkman.io) | Runs the API |
+| JDK | 21 ([Eclipse Temurin](https://adoptium.net)), e.g. `brew install --cask temurin@21` | Runs the API |
 | Node.js | 26 LTS, via [nvm](https://github.com/nvm-sh/nvm) (`.nvmrc`) | Builds the front end |
 | Docker | Any recent engine (OrbStack or Docker Desktop) | PostgreSQL, Testcontainers, full stack |
 | [Lefthook](https://lefthook.dev) | 2.x | Git hooks (`npm install -g lefthook`) |
