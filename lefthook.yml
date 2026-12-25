@@ -9,4 +9,16 @@ commit-msg:
       # {1} is the first argument git passes to the hook: the path to the commit message file.
       run: sh scripts/check-commit-msg.sh {1}
 
-# pre-commit hooks (Spotless for api/, ESLint for web/) are added in milestones 1 and 5.
+pre-commit:
+  jobs:
+    - name: spotless-api
+      # Only runs when the commit contains Java files under api/.
+      glob: "api/**/*.java"
+      root: "api/"
+      # Formats the code (see docs/decisions/0006-java-formatting-spotless.md)...
+      # The enforcer runs first, so a wrong JDK fails with a clear message instead of a class-version error.
+      run: ./mvnw --quiet enforcer:enforce@enforce-toolchain spotless:apply
+      # ...then re-stages the staged files the formatter changed, so the commit holds the formatted version.
+      stage_fixed: true
+
+# An ESLint pre-commit job for web/ is added in milestone 5.

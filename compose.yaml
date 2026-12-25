@@ -1,0 +1,29 @@
+# Local development stack. Run `docker compose up -d` from the repository root.
+# Prerequisite: `cp .env.example .env` and set DB_PASSWORD. Compose reads .env automatically.
+# Milestone 1: PostgreSQL only. The API, front end and monitoring are added in later milestones.
+name: trilog
+
+services:
+  postgres:
+    # Pinned version: must match the Testcontainers image in api/src/test (and later Kubernetes).
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_DB: ${DB_NAME:-trilog}
+      POSTGRES_USER: ${DB_USERNAME:-trilog}
+      # No default: compose refuses to start with this message if the password is missing.
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is not set. Run 'cp .env.example .env' and fill it in}
+    ports:
+      # host:container. Host port 5433 avoids clashing with a PostgreSQL already installed on 5432.
+      - "5433:5432"
+    volumes:
+      # Since PostgreSQL 18, the official image expects the volume at /var/lib/postgresql.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      # $$ escapes $ for compose, so the variable is expanded inside the container.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
